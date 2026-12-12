@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les jus d’Ouly — La fraîcheur dans chaque gorgée</title>
+<meta name="description" content="Jus naturels de bissap, passion et tamarin. Commandez en quelques clics, paiement à la livraison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. COULEURS (change-les ici, tout le site suit) ===== */
+:root{
+  --bissap:#7a1233;   /* rouge hibiscus */
+  --passion:#f2b705;  /* jaune fruit de la passion */
+  --feuille:#2f6b3f;  /* vert */
+  --fond:#fffdfb;
+  --texte:#2a1a1f;
+  --gris:#6f5f64;
+  --trait:#eadfe1;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--passion);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+/* ===== 2. EN-TÊTE ===== */
+header{position:sticky;top:0;z-index:5;background:var(--bissap);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem;text-decoration:none}
+.btn-panier{background:var(--passion);color:var(--texte);border:0;border-radius:99px;padding:9px 16px;font:700 .95rem "DM Sans",sans-serif;cursor:pointer}
+
+/* ===== 3. HÉRO ===== */
+.hero{background:var(--bissap);color:#fff;padding:48px 0 64px}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;max-width:11ch}
+.hero p{margin:16px 0 24px;max-width:36ch;opacity:.92}
+.btn{display:inline-block;background:var(--passion);color:var(--texte);font-weight:700;text-decoration:none;border:0;border-radius:10px;padding:13px 22px;cursor:pointer;font-size:1rem;font-family:inherit}
+.bouteilles{display:flex;gap:14px;justify-content:center;align-items:flex-end}
+.b{width:62px;border-radius:14px 14px 22px 22px;position:relative}
+.b::before{content:"";position:absolute;top:-16px;left:18px;width:26px;height:18px;background:inherit;border-radius:6px 6px 0 0;filter:brightness(.8)}
+@media(min-width:760px){.hero .wrap{grid-template-columns:1.2fr 1fr}}
+
+/* ===== 4. PRODUITS ===== */
+section.produits{padding:56px 0}
+.produits h2{font-size:2rem;margin-bottom:24px}
+.grille{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.carte{border:1px solid var(--trait);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.visuel{height:150px;display:grid;place-items:center}
+.visuel .b{height:100px;width:46px}
+.visuel img{width:100%;height:100%;object-fit:cover}
+.carte .corps{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.carte h3{font-size:1.25rem}
+.carte p{color:var(--gris);font-size:.93rem;flex:1}
+.prix{font-weight:700}
+.carte button{margin-top:8px;border:0;border-radius:10px;padding:11px;font:700 .95rem "DM Sans",sans-serif;cursor:pointer;background:var(--feuille);color:#fff}
+.carte button:disabled{background:var(--trait);color:var(--gris);cursor:not-allowed}
+
+/* ===== 5. PANIER (tiroir à droite) ===== */
+#voile{position:fixed;inset:0;background:rgba(42,26,31,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+#panier{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:#fff;z-index:11;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+body.ouvert #voile{opacity:1;pointer-events:auto}
+body.ouvert #panier{transform:none}
+#panier header{position:static;background:#fff;color:var(--texte);border-bottom:1px solid var(--trait)}
+#panier header .wrap{padding:0 18px;height:56px}
+.fermer{background:none;border:0;font-size:1.8rem;cursor:pointer}
+#lignes{flex:1;overflow:auto;padding:12px 18px}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--trait)}
+.qte{display:flex;align-items:center;gap:8px}
+.qte button{width:30px;height:30px;border-radius:50%;border:1px solid var(--trait);background:#fff;font-size:1.1rem;cursor:pointer}
+.vide{color:var(--gris);padding:24px 0}
+#commande{padding:16px 18px;border-top:1px solid var(--trait);display:grid;gap:10px}
+#commande input{padding:11px;border:1px solid var(--trait);border-radius:8px;font:inherit}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem}
+.note{font-size:.82rem;color:var(--gris)}
+#envoyer{width:100%;background:var(--feuille);color:#fff}
+#envoyer:disabled{background:var(--trait);color:var(--gris);cursor:not-allowed}
+
+footer{background:var(--texte);color:#fff;padding:32px 0;font-size:.93rem}
+footer a{color:var(--passion)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Les jus d’Ouly</a>
+    <button class="btn-panier" id="ouvrir">Panier (<span id="compte">0</span>)</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>La fraîcheur dans chaque gorgée</h1>
+        <p>Choisissez vos jus, envoyez votre commande sur WhatsApp et payez à la livraison.</p>
+        <a class="btn" href="#produits">Voir les jus</a>
+      </div>
+      <div class="bouteilles" aria-hidden="true">
+        <div class="b" style="height:150px;background:#a3153f"></div>
+        <div class="b" style="height:190px;background:var(--passion)"></div>
+        <div class="b" style="height:130px;background:#8a5a2b"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="produits" id="produits">
+    <div class="wrap">
+      <h2>Nos jus</h2>
+      <div class="grille" id="grille"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Les jus d’Ouly</strong> — La fraîcheur dans chaque gorgée</p>
+    <p>Une question ? <a href="https://wa.me/2250749257948" target="_blank" rel="noopener">+225 07 49 25 79 48 (WhatsApp)</a></p>
+    <p>© 2026 Les jus d’Ouly</p>
+  </div>
+</footer>
+
+<div id="voile"></div>
+<aside id="panier" aria-label="Panier">
+  <header><div class="wrap"><strong>Mon panier</strong><button class="fermer" id="fermer" aria-label="Fermer le panier">×</button></div></header>
+  <div id="lignes"></div>
+  <form id="commande" onsubmit="return false">
+    <div class="total"><span>Total</span><span id="total">0 F</span></div>
+    <input id="nom" placeholder="Votre nom" autocomplete="name">
+    <input id="adresse" placeholder="Quartier / adresse de livraison" autocomplete="street-address">
+    <p class="note">Les frais de livraison sont confirmés par la boutique et réglés au livreur.</p>
+    <button class="btn" id="envoyer" disabled>Envoyer la commande sur WhatsApp</button>
+  </form>
+</aside>
+
+<script>
+/* ===== 6. TES PRODUITS (modifie ici pour ajouter, changer un prix ou un stock) =====
+   - stock:false  -> le bouton devient « Épuisé »
+   - image: "images/bissap.jpg" -> affiche une vraie photo (sinon, une bouteille colorée) */
+const NUMERO = "2250749257948";
+const produits = [
+  {id:"bissap",    nom:"Jus de bissap",    prix:1000, couleur:"#a3153f", stock:true,  image:"", desc:"Le rouge de l’hibiscus, bien frais."},
+  {id:"gingembre", nom:"Jus de gingembre", prix:1000, couleur:"#d9a441", stock:false, image:"", desc:"Piquant et tonique."},
+  {id:"passion",   nom:"Jus de passion",   prix:1000, couleur:"#f2b705", stock:true,  image:"", desc:"Acidulé et parfumé."},
+  {id:"tamarin",   nom:"Jus de tamarin",   prix:1000, couleur:"#8a5a2b", stock:true,  image:"", desc:"Aigre-doux, très désaltérant."}
+];
+
+/* ===== 7. LE PANIER ===== */
+let panier = {};                       // ex : { bissap: 2, passion: 1 }
+try { panier = JSON.parse(localStorage.getItem("panier-ouly")) || {}; } catch(e) {}
+
+const F = n => n.toLocaleString("fr-FR") + " F";
+const $ = id => document.getElementById(id);
+
+function sauver(){ try { localStorage.setItem("panier-ouly", JSON.stringify(panier)); } catch(e) {} }
+
+function afficherProduits(){
+  $("grille").innerHTML = produits.map(p => `
+    <article class="carte">
+      <div class="visuel" style="background:${p.couleur}22">
+        ${p.image ? `<img src="${p.image}" alt="${p.nom}">` : `<div class="b" style="background:${p.couleur}"></div>`}
+      </div>
+      <div class="corps">
+        <h3>${p.nom}</h3>
+        <p>${p.desc}</p>
+        <span class="prix">${F(p.prix)}</span>
+        <button data-id="${p.id}" ${p.stock ? "" : "disabled"}>${p.stock ? "Ajouter au panier" : "Épuisé"}</button>
+      </div>
+    </article>`).join("");
+}
+
+function afficherPanier(){
+  const ids = Object.keys(panier).filter(id => panier[id] > 0);
+  let total = 0, nb = 0;
+  $("lignes").innerHTML = ids.length ? ids.map(id => {
+    const p = produits.find(x => x.id === id);
+    total += p.prix * panier[id]; nb += panier[id];
+    return `<div class="ligne">
+      <div><strong>${p.nom}</strong><br><span class="note">${F(p.prix)}</span></div>
+      <div class="qte">
+        <button data-moins="${id}" aria-label="Retirer un">−</button>
+        <span>${panier[id]}</span>
+        <button data-plus="${id}" aria-label="Ajouter un">+</button>
+      </div></div>`;
+  }).join("") : `<p class="vide">Votre panier est vide pour le moment.</p>`;
+  $("total").textContent = F(total);
+  $("compte").textContent = nb;
+  $("envoyer").disabled = nb === 0;
+}
+
+function changer(id, delta){
+  panier[id] = Math.max(0, (panier[id] || 0) + delta);
+  if (!panier[id]) delete panier[id];
+  sauver(); afficherPanier();
+}
+
+/* ===== 8. ÉVÉNEMENTS ===== */
+$("grille").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (b) { changer(b.dataset.id, 1); document.body.classList.add("ouvert"); }
+});
+$("lignes").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.plus) changer(b.dataset.plus, 1);
+  if (b.dataset.moins) changer(b.dataset.moins, -1);
+});
+$("ouvrir").onclick = () => document.body.classList.add("ouvert");
+$("fermer").onclick = $("voile").onclick = () => document.body.classList.remove("ouvert");
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.body.classList.remove("ouvert"); });
+
+/* ===== 9. ENVOI SUR WHATSAPP ===== */
+$("envoyer").onclick = () => {
+  const nom = $("nom").value.trim(), adresse = $("adresse").value.trim();
+  if (!nom || !adresse) { alert("Merci d’indiquer votre nom et votre adresse de livraison."); return; }
+  let total = 0;
+  const lignes = Object.keys(panier).map(id => {
+    const p = produits.find(x => x.id === id);
+    total += p.prix * panier[id];
+    return `- ${panier[id]} x ${p.nom} (${F(p.prix * panier[id])})`;
+  });
+  const msg = `Bonjour Les jus d’Ouly, je voudrais commander :\n${lignes.join("\n")}\nTotal : ${F(total)}\nNom : ${nom}\nLivraison : ${adresse}\nPaiement à la livraison.`;
+  window.open(`https://wa.me/${NUMERO}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+afficherProduits();
+afficherPanier();
+</script>
+</body>
+</html>
